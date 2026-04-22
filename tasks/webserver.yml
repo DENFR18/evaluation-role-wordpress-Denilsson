@@ -1,0 +1,39 @@
+---
+- name: Verifier si NGINX utilise deja le port HTTP
+  ansible.builtin.command: pgrep -x nginx
+  register: wordpress_nginx_process
+  changed_when: false
+  failed_when: false
+
+- name: Arreter NGINX si present pour liberer le port 80
+  ansible.builtin.command: pkill nginx
+  changed_when: true
+  when: wordpress_nginx_process.rc == 0
+
+- name: Verifier si le serveur web est deja lance
+  ansible.builtin.command: "pgrep -x {{ wordpress_platform.web_process }}"
+  register: wordpress_web_process
+  changed_when: false
+  failed_when: false
+
+- name: Demarrer Apache2 dans un conteneur Ubuntu
+  ansible.builtin.command: "{{ wordpress_platform.web_start_command }}"
+  changed_when: true
+  when:
+    - ansible_facts['os_family'] == "Debian"
+    - wordpress_web_process.rc != 0
+
+- name: Demarrer httpd dans un conteneur Rocky
+  ansible.builtin.command: "{{ wordpress_platform.web_start_command }}"
+  async: 3600
+  poll: 0
+  changed_when: true
+  when:
+    - ansible_facts['os_family'] == "RedHat"
+    - wordpress_web_process.rc != 0
+
+- name: Attendre le port HTTP
+  ansible.builtin.wait_for:
+    host: 127.0.0.1
+    port: 80
+    timeout: 30

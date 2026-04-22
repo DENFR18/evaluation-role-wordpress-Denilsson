@@ -1,0 +1,46 @@
+---
+- name: Creer le dossier racine WordPress
+  ansible.builtin.file:
+    path: "{{ wordpress_document_root }}"
+    state: directory
+    owner: "{{ wordpress_platform.web_owner }}"
+    group: "{{ wordpress_platform.web_group }}"
+    mode: "0755"
+
+- name: Telecharger WordPress
+  ansible.builtin.get_url:
+    url: "{{ wordpress_url }}"
+    dest: "{{ wordpress_archive_path }}"
+    mode: "0644"
+
+- name: Extraire WordPress dans la racine web
+  ansible.builtin.unarchive:
+    src: "{{ wordpress_archive_path }}"
+    dest: "{{ wordpress_document_root }}"
+    remote_src: true
+    extra_opts:
+      - --strip-components=1
+    creates: "{{ wordpress_document_root }}/wp-settings.php"
+  notify: Redemarrer le serveur web
+
+- name: Supprimer la page Apache par defaut
+  ansible.builtin.file:
+    path: "{{ wordpress_document_root }}/index.html"
+    state: absent
+
+- name: Generer wp-config.php avec Jinja2
+  ansible.builtin.template:
+    src: wp-config.php.j2
+    dest: "{{ wordpress_document_root }}/wp-config.php"
+    owner: "{{ wordpress_platform.web_owner }}"
+    group: "{{ wordpress_platform.web_group }}"
+    mode: "0640"
+  notify: Redemarrer le serveur web
+
+- name: Appliquer les permissions WordPress
+  ansible.builtin.file:
+    path: "{{ wordpress_document_root }}"
+    state: directory
+    owner: "{{ wordpress_platform.web_owner }}"
+    group: "{{ wordpress_platform.web_group }}"
+    recurse: true

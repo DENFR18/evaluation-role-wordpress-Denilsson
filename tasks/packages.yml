@@ -1,0 +1,17 @@
+---
+- name: Mettre a jour le cache apt
+  ansible.builtin.apt:
+    update_cache: true
+  when: ansible_facts['os_family'] == "Debian"
+
+- name: Installer les paquets Ubuntu/Debian
+  ansible.builtin.apt:
+    name: "{{ wordpress_platform.packages }}"
+    state: present
+  when: ansible_facts['os_family'] == "Debian"
+
+- name: Installer les paquets Rocky/RedHat
+  ansible.builtin.dnf:
+    name: "{{ wordpress_platform.packages }}"
+    state: present
+  when: ansible_facts['os_family'] == "RedHat"

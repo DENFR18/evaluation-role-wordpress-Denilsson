@@ -1,0 +1,32 @@
+---
+wordpress_os_config:
+  Debian:
+    packages:
+      - apache2
+      - libapache2-mod-php
+      - php-mysql
+      - mariadb-server
+      - tar
+    web_process: apache2
+    web_start_command: service apache2 start
+    web_restart_command: service apache2 restart
+    apache_conf_path: /etc/apache2/sites-available/wordpress.conf
+    apache_enable_site_command: a2ensite wordpress.conf
+    apache_rewrite_command: a2enmod rewrite
+    web_owner: www-data
+    web_group: www-data
+  RedHat:
+    packages:
+      - httpd
+      - php
+      - php-mysqlnd
+      - mariadb-server
+      - tar
+    web_process: httpd
+    web_start_command: /usr/sbin/httpd -DFOREGROUND
+    web_restart_command: /usr/sbin/httpd -DFOREGROUND
+    apache_conf_path: /etc/httpd/conf.d/wordpress.conf
+    apache_enable_site_command: /bin/true
+    apache_rewrite_command: /bin/true
+    web_owner: apache
+    web_group: apache

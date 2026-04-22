@@ -1,0 +1,29 @@
+---
+galaxy_info:
+  role_name: wordpress
+  namespace: sonia
+  author: Sonia
+  description: Deploie WordPress avec MariaDB sur Ubuntu et Rocky Linux dans un environnement conteneurise.
+  license: MIT
+  min_ansible_version: "2.14"
+
+  platforms:
+    - name: Ubuntu
+      versions:
+        - focal
+        - jammy
+        - noble
+    - name: EL
+      versions:
+        - "8"
+        - "9"
+
+  galaxy_tags:
+    - wordpress
+    - mariadb
+    - apache
+    - ubuntu
+    - rocky
+    - devops
+
+dependencies: []

@@ -1,0 +1,7 @@
+---
+- name: Deployer WordPress avec MariaDB
+  hosts: all
+  become: true
+
+  roles:
+    - wordpress

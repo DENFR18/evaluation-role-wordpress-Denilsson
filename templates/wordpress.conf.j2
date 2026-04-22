@@ -1,0 +1,12 @@
+<VirtualHost *:80>
+    ServerAdmin {{ wordpress_server_admin }}
+    DocumentRoot {{ wordpress_document_root }}
+
+    <Directory {{ wordpress_document_root }}>
+        AllowOverride All
+        Require all granted
+    </Directory>
+
+    ErrorLog /var/log/{{ wordpress_platform.web_process }}/wordpress_error.log
+    CustomLog /var/log/{{ wordpress_platform.web_process }}/wordpress_access.log combined
+</VirtualHost>

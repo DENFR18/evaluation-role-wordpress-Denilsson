@@ -1,0 +1,25 @@
+---
+- name: Verifier que l'OS est supporte
+  ansible.builtin.assert:
+    that:
+      - ansible_facts['os_family'] in wordpress_os_config
+    fail_msg: "Ce role supporte uniquement Ubuntu/Debian et Rocky/RedHat."
+
+- name: Charger les variables de la famille d'OS
+  ansible.builtin.set_fact:
+    wordpress_platform: "{{ wordpress_os_config[ansible_facts['os_family']] }}"
+
+- name: Installer les paquets
+  ansible.builtin.include_tasks: packages.yml
+
+- name: Demarrer et configurer MariaDB
+  ansible.builtin.include_tasks: mariadb.yml
+
+- name: Deployer WordPress
+  ansible.builtin.include_tasks: wordpress.yml
+
+- name: Configurer Apache ou httpd
+  ansible.builtin.include_tasks: apache.yml
+
+- name: Demarrer le serveur web
+  ansible.builtin.include_tasks: webserver.yml

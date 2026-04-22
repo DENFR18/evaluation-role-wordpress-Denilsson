@@ -1,0 +1,23 @@
+---
+- name: Deployer la configuration Apache WordPress
+  ansible.builtin.template:
+    src: wordpress.conf.j2
+    dest: "{{ wordpress_platform.apache_conf_path }}"
+    owner: root
+    group: root
+    mode: "0644"
+  notify: Redemarrer le serveur web
+
+- name: Activer le site WordPress sur Ubuntu
+  ansible.builtin.command: "{{ wordpress_platform.apache_enable_site_command }}"
+  register: wordpress_enable_site
+  changed_when: "'Enabling site' in wordpress_enable_site.stdout"
+  when: ansible_facts['os_family'] == "Debian"
+  notify: Redemarrer le serveur web
+
+- name: Activer le module rewrite sur Ubuntu
+  ansible.builtin.command: "{{ wordpress_platform.apache_rewrite_command }}"
+  register: wordpress_enable_rewrite
+  changed_when: "'Enabling module' in wordpress_enable_rewrite.stdout"
+  when: ansible_facts['os_family'] == "Debian"
+  notify: Redemarrer le serveur web

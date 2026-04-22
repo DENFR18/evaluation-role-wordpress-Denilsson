@@ -1,0 +1,15 @@
+---
+wordpress_db_name: wordpress
+wordpress_db_user: example
+wordpress_db_password: examplePW
+wordpress_root_password: examplerootPW
+wordpress_db_host: localhost
+
+wordpress_url: https://wordpress.org/latest.tar.gz
+wordpress_archive_path: /tmp/wordpress.tar.gz
+wordpress_document_root: /var/www/html
+
+wordpress_mariadb_datadir: /var/lib/mysql
+wordpress_mariadb_socket: /run/mysqld/mysqld.sock
+
+wordpress_server_admin: admin@localhost
