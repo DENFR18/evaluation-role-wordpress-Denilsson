@@ -73,6 +73,7 @@ Rocky Linux :
 ```yaml
 - httpd
 - php
+- php-fpm
 - php-mysqlnd
 - mariadb-server
 - tar

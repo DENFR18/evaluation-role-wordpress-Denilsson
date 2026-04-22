@@ -8,6 +8,7 @@ wordpress_os_config:
       - mariadb-server
       - tar
     web_process: apache2
+    mariadb_socket: /run/mysqld/mysqld.sock
     web_start_command: service apache2 start
     web_restart_command: service apache2 restart
     apache_conf_path: /etc/apache2/sites-available/wordpress.conf
@@ -19,10 +20,12 @@ wordpress_os_config:
     packages:
       - httpd
       - php
+      - php-fpm
       - php-mysqlnd
       - mariadb-server
       - tar
     web_process: httpd
+    mariadb_socket: /var/lib/mysql/mysql.sock
     web_start_command: /usr/sbin/httpd -DFOREGROUND
     web_restart_command: /usr/sbin/httpd -DFOREGROUND
     apache_conf_path: /etc/httpd/conf.d/wordpress.conf

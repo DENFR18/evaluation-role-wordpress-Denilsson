@@ -18,7 +18,7 @@
 
 - name: Attendre que MariaDB accepte les connexions
   ansible.builtin.wait_for:
-    path: "{{ wordpress_mariadb_socket }}"
+    path: "{{ wordpress_platform.mariadb_socket | default(wordpress_mariadb_socket) }}"
     timeout: 45
 
 - name: Verifier si le mot de passe root MariaDB est deja configure
